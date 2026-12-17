@@ -9,6 +9,10 @@ permissions:
   contents: read
   pull-requests: write
 
+concurrency:
+  group: cms-draft-pr
+  cancel-in-progress: false
+
 jobs:
   create-pr:
     runs-on: ubuntu-latest
@@ -17,15 +21,43 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          OPEN=$(gh pr list --repo ${{ github.repository }} --base master --head cms-draft --state open --json number --jq length)
-          if [ "$OPEN" = "0" ]; then
-            PR_URL=$(gh pr create \
+          PR_URL=$(gh pr list \
+            --repo ${{ github.repository }} \
+            --base master \
+            --head cms-draft \
+            --state open \
+            --json url \
+            --jq '.[0].url // empty')
+
+          if [ -z "$PR_URL" ]; then
+            set +e
+            CREATE_OUTPUT=$(gh pr create \
               --repo ${{ github.repository }} \
               --base master \
               --head cms-draft \
               --title "merge: CMS updates" \
               --body "CMS changes ready for review. Please squash-merge after review and delete the branch." \
-              --label cms-draft)
-            gh pr edit "$PR_URL" --add-reviewer rollingman1 || echo "Warning: could not add reviewer rollingman1"
-            gh pr edit "$PR_URL" --add-reviewer jsk0910 || echo "Warning: could not add reviewer jsk0910"
+              --label cms-draft 2>&1)
+            CREATE_STATUS=$?
+            set -e
+
+            if [ "$CREATE_STATUS" -ne 0 ]; then
+              PR_URL=$(gh pr list \
+                --repo ${{ github.repository }} \
+                --base master \
+                --head cms-draft \
+                --state open \
+                --json url \
+                --jq '.[0].url // empty')
+
+              if [ -z "$PR_URL" ]; then
+                printf '%s\n' "$CREATE_OUTPUT" >&2
+                exit "$CREATE_STATUS"
+              fi
+            else
+              PR_URL="$CREATE_OUTPUT"
+            fi
           fi
+
+          gh pr edit "$PR_URL" --add-reviewer rollingman1 || echo "Warning: could not add reviewer rollingman1"
+          gh pr edit "$PR_URL" --add-reviewer jsk0910 || echo "Warning: could not add reviewer jsk0910"
