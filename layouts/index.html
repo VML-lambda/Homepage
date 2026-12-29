@@ -24,41 +24,29 @@
   </div>
   <!-- Carousel End -->
 
-  {{/* <!-- News Start -->
+  <!-- News Start -->
   <div class="container-xxl py-5">
     <div class="container">
       <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px">
         <h6 class="text-primary">Laboratory News</h6>
         <h1 class="mb-4">
-          Recent Notice <a href="/news/"><i class="fa fa-arrow-right text-primary"></i></a>
+          <a class="text-reset" href="/news/">Research Highlights <i class="fa fa-arrow-right text-primary" aria-hidden="true"></i></a>
         </h1>
-      </div>
-
-      <div class="row mt-n2 wow fadeInUp" data-wow-delay="0.1s">
-        <div class="col-12 text-center">
-          <ul class="list-inline mb-5" id="portfolio-flters">
-            <li class="mx-2 active" data-filter="*">All</li>
-            <li class="mx-2" data-filter=".award"><i class="fa fa-award text-primary me-1"></i>Awards</li>
-            <li class="mx-2" data-filter=".accept"><i class="fa fa-thumbs-up text-primary me-1"></i>Acceptances</li>
-            <li class="mx-2" data-filter=".grant"><i class="fa fa-check-square text-primary me-1"></i>Grants</li>
-          </ul>
-        </div>
       </div>
 
       <div class="row g-4 portfolio-container wow fadeInUp" data-wow-delay="0.1s">
         {{ $news := where (where site.RegularPages "Type" "news") "Params.showhome" true }}
-        {{ range $news.ByDate.Reverse }}
+        {{ range first 3 $news.ByDate.Reverse }}
         <div class="col-lg-4 col-md-6 portfolio-item {{ .Params.category }}">
           <div class="mainimg rounded overflow-hidden">
             {{ if .Params.image }}
-            <img class="img-fluid" src="/img/project/{{ .Params.image }}" aria-hidden="true" style="{{ if .Params.image_style }}{{ .Params.image_style }}{{ end }}" />
+            <img class="img-fluid" src="{{ .Params.image }}" aria-hidden="true" style="height:200px; object-fit:contain;" />
             {{ end }}
           </div>
           <div class="pt-3">
             <p class="text-primary mb-0">{{ .Params.label }}</p>
             <hr class="text-primary w-25 my-2" />
             <h5 class="lh-base">{{ .Title }}</h5>
-            <a class="text-muted small" href="/news/#{{ .File.ContentBaseName }}">더보기 ></a>
           </div>
         </div>
         {{ end }}
@@ -67,7 +55,7 @@
   </div>
   <!-- News End -->
 
-  <!-- About Start -->
+  {{/* <!-- About Start -->
   <div class="container-fluid bg-light overflow-hidden my-5 px-lg-0" data-wow-delay="0.3s">
     <div class="container about px-lg-0">
       <div class="row g-0 mx-lg-0">
@@ -165,4 +153,8 @@
   </div>
   <!-- FAQ End --> */}}
 
+{{ end }}
+
+{{ define "scripts" }}
+{{ partial "notice-pill.html" . }}
 {{ end }}
