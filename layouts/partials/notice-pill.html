@@ -1,0 +1,43 @@
+{{/* 홈 메뉴 아래 공지 알림: "Expanded by default"(expanded: true)인 Notice가 있을 때만 출력. 클릭 시 News의 해당 공지로 이동 */}}
+{{ $active := where (where site.RegularPages "Section" "notices") "Params.expanded" true }}
+{{ with $active.ByDate.Reverse }}
+{{ $ids := slice }}
+{{ range . }}{{ $ids = $ids | append .File.ContentBaseName }}{{ end }}
+{{ $latest := index . 0 }}
+<style>
+  #noticePill {
+    position: fixed; top: 86px; left: 50%; transform: translateX(-50%); z-index: 1019; /* navbar(1020) 아래 */
+    display: flex; align-items: center; max-width: min(480px, calc(100vw - 24px));
+    background: #fff; border: 1px solid rgba(0, 0, 0, .12); border-radius: 999px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .2); font-size: .875rem;
+  }
+  #noticePill[hidden] { display: none; }
+  #noticePill a { display: flex; align-items: center; min-width: 0; padding: 8px 4px 8px 16px; }
+  #noticePill .pill-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #noticePill .btn-close { flex: none; font-size: .65rem; padding: 8px; margin-right: 8px; }
+</style>
+<div id="noticePill" data-notice-ids="{{ delimit $ids "," }}" hidden>
+  <a class="text-reset text-decoration-none" href="/news/#notice-heading-{{ $latest.File.ContentBaseName }}">
+    <i class="fa fa-bullhorn me-2" aria-hidden="true"></i><strong class="me-2">Notice</strong>
+    <span class="pill-title">{{ $latest.Title }}</span>
+    {{ if gt (len .) 1 }}<span class="text-muted text-nowrap ms-1">+{{ sub (len .) 1 }} more</span>{{ end }}
+  </a>
+  <button type="button" class="btn-close" aria-label="Dismiss" title="Dismiss"></button>
+</div>
+<script>
+  (function () {
+    var el = document.getElementById('noticePill');
+    var KEY = 'noticePillHidden';
+    // 날짜 + 공지 목록: 다음 날이 되거나 새 공지가 활성화되면 다시 표시
+    function token() { return new Date().toDateString() + '|' + el.dataset.noticeIds; }
+    var hidden = null;
+    try { hidden = localStorage.getItem(KEY); } catch (e) {}
+    if (hidden === token()) return;
+    el.hidden = false;
+    el.querySelector('.btn-close').addEventListener('click', function () {
+      try { localStorage.setItem(KEY, token()); } catch (e) {}
+      el.hidden = true;
+    });
+  })();
+</script>
+{{ end }}
