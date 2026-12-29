@@ -265,6 +265,13 @@ a:hover { color: var(--primary); opacity: 0.7; }
   align-items: center;
 }
 
+.hero-tagline {
+  margin: 20px 0 0;
+  font-size: clamp(16px, 1.7vw, 22px);
+  font-weight: 300;
+  line-height: 1.5;
+}
+
 /* Hero headline legibility — dark gradient over carousel (depth via color contrast, not shadow) */
 .header-carousel::before {
   content: "";

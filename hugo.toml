@@ -7,6 +7,7 @@ disableKinds = ["taxonomy", "term"]
 [params]
   labName    = "Visual Media Lab"
   university = "Kyung Hee University"
+  description = "We redefine how visual information is represented, communicated, and understood."
   email      = "hykim.v@khu.ac.kr"
   github     = "https://github.com/VML-lambda"
   address    = "Deogyeong-daero, Giheung-gu, Yongin-si, Gyeonggi-do, Republic of Korea, 17104."
