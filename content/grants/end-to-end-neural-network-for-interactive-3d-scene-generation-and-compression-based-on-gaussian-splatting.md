@@ -6,7 +6,8 @@ img_url: /img/other-logos/KHU.png
 subtitle: 경희대학교 산학협력단(교원연구지원과제)
 start_date: 2026-05-01
 end_date: 2026-11-30
-status: Ongoing
+extra_periods: []
+status: Completed
 researchArea:
   - 3DV
 ---
