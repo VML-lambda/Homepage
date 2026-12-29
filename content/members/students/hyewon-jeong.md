@@ -8,7 +8,11 @@ email: woni980911@khu.ac.kr
 image: /img/people/hyewon.jpg
 weight: 2
 researchInterests:
-  - Computer Vision, Image Processing, Video Compression, Standardization (MPEG), Video Coding for Machines (VCM)
+  - Computer Vision
+  - Image Processing
+  - Video Compression
+  - Standardization (MPEG)
+  - Video Coding for Machines (VCM)
 education:
   - degree: Ph.D.
     major: Computer Science and Engineering

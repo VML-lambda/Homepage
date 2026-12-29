@@ -23,9 +23,9 @@
       <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
         <h1 class="mb-4">M.S</h1>
       </div>
-      <div class="row g-4">
+      <div class="member-grid">
         {{ range ($ms.ByParam "weight") }}
-        {{ partial "member-card-overlay.html" . }}
+        {{ partial "member-card-profile.html" . }}
         {{ end }}
       </div>
     </div>
@@ -41,9 +41,9 @@
       <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
         <h1 class="mb-4">Intern</h1>
       </div>
-      <div class="row g-4">
+      <div class="member-grid">
         {{ range ($intern.ByParam "weight") }}
-        {{ partial "member-card-overlay.html" . }}
+        {{ partial "member-card-profile.html" . }}
         {{ end }}
       </div>
     </div>

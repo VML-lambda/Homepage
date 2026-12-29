@@ -48,9 +48,9 @@
   <!-- Customized Bootstrap Stylesheet -->
   <link href="/css/bootstrap.min.css" rel="stylesheet" />
 
-  <!-- Template Stylesheet -->
-  <link href="/css/style.css" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/style2.css" />
+  <!-- Template Stylesheet (?v=내용 해시: 수정 시 브라우저 캐시 자동 갱신) -->
+  <link href="/css/style.css?v={{ readFile "static/css/style.css" | md5 }}" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style2.css?v={{ readFile "static/css/style2.css" | md5 }}" />
 </head>
 <body>
 
