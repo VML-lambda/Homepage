@@ -3,18 +3,28 @@
 <nav aria-label="Page navigation">
   <ul class="pagination justify-content-center flex-wrap mb-0">
     <li class="page-item{{ if not .HasPrev }} disabled{{ end }}">
-      {{ if .HasPrev }}<a class="page-link" href="{{ .Prev.URL }}" rel="prev" aria-label="Previous page">&laquo;</a>
-      {{ else }}<span class="page-link" aria-hidden="true">&laquo;</span>{{ end }}
+      {{ if .HasPrev }}<a class="page-link" href="{{ .Prev.URL }}" rel="prev" aria-label="Previous page">&lsaquo;</a>
+      {{ else }}<span class="page-link" aria-hidden="true">&lsaquo;</span>{{ end }}
     </li>
+    {{/* Show first, last and current ±1; collapse the rest to "…" (never for a single page). */}}
     {{ $current := .PageNumber }}
+    {{ $total := .TotalPages }}
     {{ range .Pagers }}
+    {{ $n := .PageNumber }}
+    {{ $near := and (ge $n (sub $current 1)) (le $n (add $current 1)) }}
+    {{ $head := and (le $n 2) (le $current 4) }}
+    {{ $tail := and (ge $n (sub $total 1)) (ge $current (sub $total 3)) }}
+    {{ if or (eq $n 1) (eq $n $total) $near $head $tail }}
     <li class="page-item{{ if eq .PageNumber $current }} active{{ end }}">
       <a class="page-link" href="{{ .URL }}"{{ if eq .PageNumber $current }} aria-current="page"{{ end }}>{{ .PageNumber }}</a>
     </li>
+    {{ else if or (eq $n 2) (eq $n (sub $total 1)) }}
+    <li class="page-item disabled"><span class="page-link" aria-hidden="true">&hellip;</span></li>
+    {{ end }}
     {{ end }}
     <li class="page-item{{ if not .HasNext }} disabled{{ end }}">
-      {{ if .HasNext }}<a class="page-link" href="{{ .Next.URL }}" rel="next" aria-label="Next page">&raquo;</a>
-      {{ else }}<span class="page-link" aria-hidden="true">&raquo;</span>{{ end }}
+      {{ if .HasNext }}<a class="page-link" href="{{ .Next.URL }}" rel="next" aria-label="Next page">&rsaquo;</a>
+      {{ else }}<span class="page-link" aria-hidden="true">&rsaquo;</span>{{ end }}
     </li>
   </ul>
 </nav>
