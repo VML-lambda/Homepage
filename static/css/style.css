@@ -22,7 +22,7 @@
   --radius-pill: 9999px;
 
   /* Section rhythm (prepared for later phases) */
-  --section-y: clamp(64px, 10vw, 120px);
+  --section-y: clamp(32px, 5vw, 56px);
 }
 
 /* Global typography */

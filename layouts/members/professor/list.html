@@ -11,6 +11,24 @@
     #about-us .detail a:hover {
       color: #333 !important;
     }
+    /* About 텍스트와의 간격을 인물카드-텍스트 간격(데스크톱 72px, 모바일 48px)과 맞춤.
+       본문 마지막 문단의 margin-bottom 16px이 더해진 값 */
+    #about-us .professor-info {
+      margin-top: 32px;
+    }
+    @media (min-width: 992px) {
+      #about-us .professor-info {
+        margin-top: 56px;
+      }
+    }
+    /* 기본 fadeInUp은 블록 높이의 100%만큼 이동하므로, 긴 블록에 맞게 이동 거리를 고정 */
+    #about-us .fadeInUp {
+      animation-name: professorFadeInUp;
+    }
+    @keyframes professorFadeInUp {
+      from { opacity: 0; transform: translate3d(0, 80px, 0); }
+      to { opacity: 1; transform: none; }
+    }
   </style>
 
   <!-- Page Header Start -->
@@ -32,7 +50,7 @@
     <div class="container-xxl py-5">
       <div class="container">
         <div class="wow fadeInUp" data-wow-delay="0.1s">
-          <div class="row align-items-center justify-content-between px-lg-5">
+          <div class="row align-items-center justify-content-between">
             <div class="col-lg-4 p-lg-6">
               <div class="professor-item rounded overflow-hidden">
                 <div class="d-flex">
@@ -48,7 +66,7 @@
               </div>
             </div>
             <div class="col-lg-8">
-              <div class="detail p-5">
+              <div class="detail px-0 px-lg-5 pt-5">
                 <div class="display-header">
                   <h6 class="display-4 text-dark pb-2">About</h6>
                   {{ .Content }}
@@ -56,15 +74,9 @@
               </div>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
 
-    <!-- Information Start -->
-    <div class="container-xxl py-5">
-      <div class="container">
-        <div class="wow fadeInUp" data-wow-delay="0.1s">
-          <div class="accordion" id="accordionPanelsStayOpenExample">
+          <!-- Information Start -->
+          <div class="accordion professor-info" id="accordionPanelsStayOpenExample">
 
             {{ $sections := slice
               (dict "id" "content-1"    "title" "Lectures (담당 교과)"                              "content" .Params.lectures)
@@ -98,10 +110,10 @@
             {{ end }}
 
           </div>
+          <!-- Information End -->
         </div>
       </div>
     </div>
-    <!-- Information End -->
   </section>
 
 {{ end }}
