@@ -8,7 +8,8 @@ email: jong1334@khu.ac.kr
 image: /img/people/Jongwook.png
 weight: 20
 researchInterests:
-  - Deep Learning, Learned Image/Video Compression
+  - Deep Learning
+  - Learned Image/Video Compression
 education:
   - degree: M.S.
     major: Computer Science and Engineering

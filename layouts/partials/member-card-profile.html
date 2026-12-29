@@ -1,0 +1,14 @@
+{{- /* 학생·졸업생 카드: 원형 사진 + 이름/직책 + 관심 분야 + 학력 + 링크 (스타일: style2.css .member-*) */ -}}
+<article class="member-profile wow fadeInUp" data-wow-delay="0.1s">
+  <img src="{{ .Params.image | default "/img/people/profile.png" }}" alt="{{ .Title }}" onerror="this.onerror=null;this.src='/img/people/profile.png'">
+  <h5>{{ .Title }}{{ with .Params.korName }} <small>{{ . }}</small>{{ end }}</h5>
+  {{ with .Params.position }}<p class="member-role">{{ . }}</p>{{ end }}
+  {{ with .Params.researchInterests }}
+  <div class="member-chips">{{ range . }}<span>{{ . }}</span>{{ end }}</div>
+  {{ end }}
+  {{ with .Params.education }}
+  <div class="member-edu">{{ range . }}<div>{{ partial "education-line.html" . }}</div>{{ end }}</div>
+  {{ end }}
+  {{ with .Params.current }}<p class="member-role mt-2"><b>Current</b> {{ . }}</p>{{ end }}
+  {{ partial "member-links.html" . }}
+</article>

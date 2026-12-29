@@ -9,7 +9,7 @@ email: worrospeed@khu.ac.kr
 image: /img/people/Taehwa.jpg
 researchInterests:
   - Neural Image/Video Compression
-  - Neural Holograpy
+  - Neural Holography
 education:
   - degree: Ph.D.
     major: Computer Engineering
