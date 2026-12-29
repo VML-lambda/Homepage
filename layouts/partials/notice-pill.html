@@ -1,4 +1,4 @@
-{{/* 홈 메뉴 아래 공지 알림: "Expanded by default"(expanded: true)인 Notice가 있을 때만 출력. 클릭 시 News의 해당 공지로 이동 */}}
+{{/* 홈 메뉴 아래 공지 알림: "Expanded by default"(expanded: true)인 Notice가 있을 때만 출력. 클릭 시 News의 Notice 섹션으로 이동 */}}
 {{ $active := where (where site.RegularPages "Section" "notices") "Params.expanded" true }}
 {{ with $active.ByDate.Reverse }}
 {{ $ids := slice }}
@@ -17,7 +17,7 @@
   #noticePill .btn-close { flex: none; font-size: .65rem; padding: 8px; margin-right: 8px; }
 </style>
 <div id="noticePill" data-notice-ids="{{ delimit $ids "," }}" hidden>
-  <a class="text-reset text-decoration-none" href="/news/#notice-heading-{{ $latest.File.ContentBaseName }}">
+  <a class="text-reset text-decoration-none" href="/news/#notices">
     <i class="fa fa-bullhorn me-2" aria-hidden="true"></i><strong class="me-2">Notice</strong>
     <span class="pill-title">{{ $latest.Title }}</span>
     {{ if gt (len .) 1 }}<span class="text-muted text-nowrap ms-1">+{{ sub (len .) 1 }} more</span>{{ end }}

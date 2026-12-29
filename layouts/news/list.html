@@ -17,20 +17,19 @@
   {{ $notices := where site.Pages "Section" "notices" }}
   {{ $noticePages := where $notices ".IsSection" false }}
   {{ if $noticePages }}
-  <section id="notices">
+  <section id="notices" style="scroll-margin-top: 73px;">
     <div class="container-xxl py-5 pb-0">
       <div class="container">
         <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
           <h6 class="text-primary">Announcements</h6>
           <h1 class="mb-4">Notice</h1>
         </div>
-        {{/* 애니메이션(wow) 금지: 홈 알림에서 #notice-heading-… 로 이동할 때 위치가 어긋남 */}}
-        <div>
+        <div class="wow fadeInUp" data-wow-delay="0.1s">
           <div class="accordion" id="accordionNotices">
             {{ range $noticePages.ByDate.Reverse }}
             {{ $expanded := .Params.expanded }}
             <div class="accordion-item mt-3">
-              <h5 class="accordion-header border-0" id="notice-heading-{{ .File.ContentBaseName }}" style="scroll-margin-top: 100px;">
+              <h5 class="accordion-header border-0" id="notice-heading-{{ .File.ContentBaseName }}">
                 <button class="accordion-button text-primary fs-5{{ if not $expanded }} collapsed{{ end }}" type="button"
                   data-bs-toggle="collapse" data-bs-target="#notice-collapse-{{ .File.ContentBaseName }}"
                   aria-expanded="{{ $expanded }}" aria-controls="notice-collapse-{{ .File.ContentBaseName }}">
