@@ -1,0 +1,13 @@
+{{- /*
+  과제의 최종 종료일을 "2006-01-02" 문자열로 반환합니다. (없으면 "")
+  추가 기간(extra_periods)까지 포함한 가장 늦은 날짜 기준
+*/ -}}
+{{- $end := "" -}}
+{{- with .Params.end_date }}{{ $end = time.Format "2006-01-02" . }}{{ end -}}
+{{- range .Params.extra_periods -}}
+  {{- with .end_date -}}
+    {{- $e := time.Format "2006-01-02" . -}}
+    {{- if gt $e $end }}{{ $end = $e }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $end -}}

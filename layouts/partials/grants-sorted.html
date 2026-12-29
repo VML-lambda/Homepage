@@ -12,15 +12,8 @@
 {{- $items := slice -}}
 {{- range . -}}
   {{- $start := "" -}}
-  {{- $end := "" -}}
+  {{- $end := partial "grant-last-end.html" . -}}
   {{- with .Params.start_date }}{{ $start = time.Format "2006-01-02" . }}{{ end -}}
-  {{- with .Params.end_date }}{{ $end = time.Format "2006-01-02" . }}{{ end -}}
-  {{- range .Params.extra_periods -}}
-    {{- with .end_date -}}
-      {{- $e := time.Format "2006-01-02" . -}}
-      {{- if gt $e $end }}{{ $end = $e }}{{ end -}}
-    {{- end -}}
-  {{- end -}}
   {{- /* 그룹 접두어(2: Ongoing, 1: Completed, 0: 기타) + 날짜 → 내림차순 한 번으로 정렬 */ -}}
   {{- $key := printf "0|%s|%s" $end $start -}}
   {{- if eq .Params.status "Ongoing" -}}

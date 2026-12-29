@@ -142,3 +142,34 @@
     }
 }
 /*End off Preloader*/
+
+/* 연도별 토글 (Publications, Grant의 Completed) */
+.prev-summary {
+  cursor: pointer;
+  list-style: none;
+  width: 100%;
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 1;
+  padding: 5px;
+}
+.prev-summary::-webkit-details-marker {
+  display: none;
+}
+.prev-summary.h4 {
+  display: inline-block;
+  margin: 0 0 .5rem 0;
+}
+details > .prev-summary::before {
+  content: "";
+  display: inline-block;
+  width: .7em;
+  height: .7em;
+  margin-right: .5rem;
+  background: url("/img/toggle-triangle.svg") center / contain no-repeat;
+  transition: transform .2s ease;
+}
+details[open] > .prev-summary::before {
+  transform: rotate(90deg);
+}

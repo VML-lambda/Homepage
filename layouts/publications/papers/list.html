@@ -120,35 +120,3 @@
   </div>
 
 {{ end }}
-
-{{ define "scripts" }}
-<style>
-  .prev-summary {
-    cursor: pointer;
-    list-style: none;
-    width: 100%;
-    position: sticky;
-    top: 0;
-    background: white;
-    z-index: 1;
-    padding: 5px;
-  }
-  .prev-summary::-webkit-details-marker {
-    display: none;
-  }
-  details > .prev-summary::before {
-    content: "\25B6";
-    display: inline-block;
-    margin-right: .5rem;
-    transition: transform .2s ease;
-    font-size: .9em;
-  }
-  details[open] > .prev-summary::before {
-    transform: rotate(90deg);
-  }
-  .prev-summary.h4 {
-    display: inline-block;
-    margin: 0 0 .5rem 0;
-  }
-</style>
-{{ end }}
