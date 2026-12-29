@@ -8,4 +8,4 @@ image_style: height:200px
 showhome: true
 ---
 
-Ph.D. student TaeHwa Lee's paper has been accepted to ACM Multimedia 2025.
+Ph.D. student TaeHwa Lee's paper has been accepted to ACM Multimedia 2026.
