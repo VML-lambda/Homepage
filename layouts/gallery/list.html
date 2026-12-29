@@ -17,7 +17,8 @@
   <div class="container-xxl py-5">
     <div class="container">
 
-      {{ range sort .Pages "Date" "desc" }}
+      {{ $paginator := .Paginate (sort .Pages "Date" "desc") 5 }}
+      {{ range $paginator.Pages }}
       <div class="mb-5 wow fadeInUp" data-wow-delay="0.1s">
         <h4 class="mb-1">{{ .Title }}</h4>
         <p class="text-muted small mb-3">
@@ -34,6 +35,8 @@
         </div>
       </div>
       {{ end }}
+
+      {{ partial "pagination.html" $paginator }}
 
     </div>
   </div>

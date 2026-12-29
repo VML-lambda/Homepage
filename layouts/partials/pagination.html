@@ -1,0 +1,21 @@
+{{/* Page navigation. Context: a Hugo Pager (from .Paginate). Renders nothing for a single page. */}}
+{{ if gt .TotalPages 1 }}
+<nav aria-label="Page navigation">
+  <ul class="pagination justify-content-center flex-wrap mb-0">
+    <li class="page-item{{ if not .HasPrev }} disabled{{ end }}">
+      {{ if .HasPrev }}<a class="page-link" href="{{ .Prev.URL }}" rel="prev" aria-label="Previous page">&laquo;</a>
+      {{ else }}<span class="page-link" aria-hidden="true">&laquo;</span>{{ end }}
+    </li>
+    {{ $current := .PageNumber }}
+    {{ range .Pagers }}
+    <li class="page-item{{ if eq .PageNumber $current }} active{{ end }}">
+      <a class="page-link" href="{{ .URL }}"{{ if eq .PageNumber $current }} aria-current="page"{{ end }}>{{ .PageNumber }}</a>
+    </li>
+    {{ end }}
+    <li class="page-item{{ if not .HasNext }} disabled{{ end }}">
+      {{ if .HasNext }}<a class="page-link" href="{{ .Next.URL }}" rel="next" aria-label="Next page">&raquo;</a>
+      {{ else }}<span class="page-link" aria-hidden="true">&raquo;</span>{{ end }}
+    </li>
+  </ul>
+</nav>
+{{ end }}
