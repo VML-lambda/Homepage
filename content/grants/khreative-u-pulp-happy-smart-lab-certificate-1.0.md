@@ -6,6 +6,7 @@ img_url: /img/other-logos/KHU.png
 subtitle: 경희대학교 (BK21 대학원혁신)
 start_date: 2026-06-01
 end_date: 2026-11-30
-status: Ongoing
+extra_periods: []
+status: Completed
 researchArea: []
 ---
