@@ -1,5 +1,5 @@
 ---
-title: ISO/IEC JTC 1/SC 29 44th JVET & 156th MPEG @ Geneva, Switzerland
+title: ISO/IEC JTC 1/SC 29 44th JVET & 156th MPEG @ Hangzhou, China
 date: 2026-10-17
 date_end: 2026-10-23
 images:
