@@ -7,7 +7,7 @@ subtitle: 한국전자통신연구원(ETRI) 국가연구개발사업 공동연�
 start_date: 2024-04-01
 end_date: 2026-12-31
 extra_periods: []
-status: Ongoing
+status: Completed
 researchArea:
   - NVC
 ---
